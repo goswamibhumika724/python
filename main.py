@@ -22,7 +22,7 @@ def home():
     return {"home": "api has been started successfully"}
 
 
-# Badha products + optional name search
+
 @app.get("/product")
 def get_products(name: Optional[str] = None):
     cursor = database.connect.cursor(dictionary=True)
@@ -38,7 +38,7 @@ def get_products(name: Optional[str] = None):
     return rows
 
 
-# Single product ni price
+
 @app.get("/product/{id}/price")
 def get_price(id: int):
     sql = "select price from product_2 where id = %s"
@@ -52,7 +52,7 @@ def get_price(id: int):
     return {"id": id, "price": table[0]["price"]}
 
 
-# Navo product add karva (JSON body ya query params)
+
 @app.post("/product")
 def add_product(
     product: Optional[ProductCreate] = None,
@@ -86,7 +86,7 @@ def add_product(
     }
 
 
-# Product update karva (JSON body ya query params)
+
 @app.put("/product")
 def update_product(
     product: Optional[ProductUpdate] = None,
@@ -117,7 +117,7 @@ def update_product(
     return {"message": "Product not found"}
 
 
-# Product delete karva
+
 @app.delete("/product")
 def delete_product(id: Optional[int] = None):
     if id is None:
